@@ -41,7 +41,8 @@ public function update(User $user, Task $task): bool
      */
     public function delete(User $user, Task $task): bool
     {
-        return false;
+        $role = $task->project->roleFor($user);
+        return $role === 'manager' || $task->created_by === $user->id;
     }
 
     /**

@@ -82,6 +82,37 @@
         </div>
     @endif
 
+    {{-- Membres du projet --}}
+    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-5 mt-6">
+        <h2 class="font-semibold text-slate-900 dark:text-white mb-4">
+            Membres du projet
+            <span class="text-slate-400 dark:text-slate-500 font-normal text-sm">({{ $project->users->count() }})</span>
+        </h2>
+
+        <div class="grid gap-3">
+            @foreach ($project->users as $member)
+                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-900 rounded-lg p-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-full bg-brand-light dark:bg-slate-700 flex items-center justify-center text-brand text-xs font-semibold shrink-0">
+                            {{ strtoupper(substr($member->name, 0, 2)) }}
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-slate-900 dark:text-white">
+                                {{ $member->name }}
+                                @if ($member->id === auth()->id())
+                                    <span class="text-slate-400 dark:text-slate-500 font-normal">(vous)</span>
+                                @endif
+                            </p>
+                            <p class="text-xs text-slate-400 dark:text-slate-500">{{ $member->email }}</p>
+                        </div>
+                    </div>
+
+                    <x-role-badge :role="$member->pivot->role" />
+                </div>
+            @endforeach
+        </div>
+    </div>
+
     {{-- Fil d'activité --}}
     <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-5 mt-6">
         <h2 class="font-semibold text-slate-900 dark:text-white mb-4">

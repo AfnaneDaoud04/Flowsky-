@@ -46,12 +46,11 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(route('projects.index', absolute: false));
-     
         if ($token = session('invitation_token')) {
-        session()->forget('invitation_token');
-        return redirect()->route('invitations.accept', $token);
-}
-    
+            session()->forget('invitation_token');
+            return redirect()->route('invitations.accept', $token);
         }
+
+        return redirect(route('projects.index', absolute: false));
+    }
 }

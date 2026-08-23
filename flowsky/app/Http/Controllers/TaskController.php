@@ -107,9 +107,17 @@ public function store(Request $request, Project $project)
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Task $task)
     {
-        //
+        $this->authorize('update', $task);
+
+        $project = $task->project;
+
+        $contributors = $project->users()
+            ->wherePivotIn('role', ['manager', 'contributor'])
+            ->get();
+
+        return view('tasks.edit', compact('task', 'project', 'contributors'));
     }
 
     /**
@@ -180,9 +188,15 @@ public function store(Request $request, Project $project)
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Task $task)
     {
-        //
+        $this->authorize('delete', $task);
+
+        $project = $task->project;
+        $task->delete();
+
+        return redirect()->route('projects.show', $project)
+            ->with('success', 'Tâche supprimée avec succès.');
     }
 
     public function kanban(Project $project)

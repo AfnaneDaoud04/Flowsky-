@@ -7,7 +7,6 @@ use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\TaskController;
 use App\Http\Controllers\MyTasksController;
 use App\Http\Controllers\NoteController;
-use App\Http\Controllers\KanbanController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\NoteReactionController;
 use App\Http\Controllers\ActivityController;
@@ -15,6 +14,11 @@ use App\Http\Controllers\ActivityController;
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Requis par les contrôleurs Auth (Breeze) qui redirigent vers route('dashboard')
+// après connexion / vérification d'email / confirmation de mot de passe.
+// On redirige simplement vers la page d'accueil connectée (liste des projets).
+Route::redirect('/dashboard', '/projects')->middleware('auth')->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
