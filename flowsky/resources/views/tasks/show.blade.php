@@ -4,9 +4,17 @@
         <div class="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-6">
             <div class="flex items-center justify-between mb-3">
                 <x-priority-badge :priority="$task->priority" />
-                <span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">
-                    {{ str_replace('_', ' ', $task->status) }}
-                </span>
+                <div class="flex items-center gap-3">
+                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wide">
+                        {{ str_replace('_', ' ', $task->status) }}
+                    </span>
+                    @can('update', $task)
+                        <a href="{{ route('tasks.edit', $task) }}"
+                           class="text-sm text-brand hover:text-brand-dark font-medium">
+                            Modifier
+                        </a>
+                    @endcan
+                </div>
             </div>
 
             <h1 class="text-xl font-bold text-slate-900 dark:text-white">{{ $task->title }}</h1>

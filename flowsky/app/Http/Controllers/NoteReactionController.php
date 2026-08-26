@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Note;
 use App\Models\NoteReaction;
+use App\Models\User;
+use App\Notifications\NoteReacted;
 use Illuminate\Http\Request;
 
 class NoteReactionController extends Controller
@@ -31,6 +33,19 @@ class NoteReactionController extends Controller
                 'emoji'   => $validated['emoji'],
             ]);
             $reacted = true;
+
+            // Notifier l'auteur de la note (sauf s'il réagit à sa propre note)
+            if ($note->user_id !== auth()->id()) {
+                $author = User::find($note->user_id);
+
+                if ($author) {
+                    $author->notify(new NoteReacted(
+                        $note,
+                        $validated['emoji'],
+                        auth()->user()->name
+                    ));
+                }
+            }
         }
 
         // Regroupe les réactions par emoji avec leur compteur, pour rafraîchir l'affichage côté client

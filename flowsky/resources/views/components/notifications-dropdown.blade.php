@@ -35,6 +35,7 @@
                         @if(str_contains($notification->type, 'TaskAssigned')) <i class="ti ti-hand"></i>
                         @elseif(str_contains($notification->type, 'NewNoteAdded')) <i class="ti ti-message-circle"></i>
                         @elseif(str_contains($notification->type, 'AddedToProject')) <i class="ti ti-clipboard-list"></i>
+                        @elseif(str_contains($notification->type, 'NoteReacted')) <i class="ti ti-mood-smile"></i>
                         @endif
                     </span>
 
