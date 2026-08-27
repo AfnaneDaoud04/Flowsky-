@@ -48,7 +48,11 @@ Route::middleware('auth')->group(function () {
         ->name('notifications.markAllRead');
 
     Route::get('/activity', [ActivityController::class, 'index'])->name('activity.index');
-
+     
+    Route::get('/notifications/{id}/open', [NotificationController::class, 'open'])
+        ->name('notifications.open');
+    
+        Route::get('/my-tasks/kanban', [MyTasksController::class, 'kanban'])->name('my-tasks.kanban');
     });
 
 Route::get('/invitations/{token}', [InvitationController::class, 'accept'])

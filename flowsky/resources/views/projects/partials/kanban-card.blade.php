@@ -19,6 +19,10 @@
     {{-- Badge priorité --}}
     <x-priority-badge :priority="$task->priority" class="mb-2" />
 
+        {{-- Nom du projet (uniquement dans la vue "Mes tâches", cross-projets) --}}
+    @if(!empty($showProject))
+        <p class="text-xs text-slate-400 mb-1">{{ $task->project->name }}</p>
+    @endif
     {{-- Titre --}}
     <p class="font-semibold text-slate-900 dark:text-white text-sm mb-3">
         {{ $task->title }}

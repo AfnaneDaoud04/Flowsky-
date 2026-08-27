@@ -12,4 +12,12 @@ class NotificationController extends Controller
 
         return back();
     }
+
+    public function open(Request $request, string $id)
+    {
+        $notification = $request->user()->notifications()->findOrFail($id);
+        $notification->markAsRead();
+
+        return redirect($notification->data['action_url'] ?? route('dashboard'));
+    }
 }

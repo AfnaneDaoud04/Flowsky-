@@ -101,6 +101,8 @@ public function store(Request $request, Project $project)
 {
     $this->authorize('view', $task);
 
+    $task->load(['assignees', 'creator']);
+
     return view('tasks.show', compact('task'));
 }
 

@@ -12,28 +12,35 @@ use App\Events\MemberAdded;
 class InvitationController extends Controller
 {
     public function store(Request $request, Project $project)
-    {
-        $this->authorize('update', $project); // seul un manager invite
+{
+    $this->authorize('update', $project); 
 
-        $validated = $request->validate([
-            'email' => 'required|email',
-            'role' => 'required|in:manager,contributor,client',
-        ]);
+    $validated = $request->validate([
+        'email' => 'required|email',
+        'role' => 'required|in:manager,contributor,client',
+    ]);
 
-        $invitation = Invitation::create([
-            'project_id' => $project->id,
-            'email' => $validated['email'],
-            'token' => Str::random(40),
-            'role' => $validated['role'],
-            'expires_at' => now()->addDays(7),
-        ]);
+    $invitation = Invitation::create([
+        'project_id' => $project->id,
+        'email' => $validated['email'],
+        'token' => Str::random(40),
+        'role' => $validated['role'],
+        'expires_at' => now()->addDays(7),
+    ]);
 
+   
+    $existingUser = \App\Models\User::where('email', $validated['email'])->first();
+
+    if ($existingUser) {
+        $existingUser->notify(new \App\Notifications\ProjectInvitation($invitation));
+    } else {
+        
         $link = route('invitations.accept', $invitation->token);
-
         Log::info("Invitation link for {$validated['email']}: {$link}");
-
-        return back()->with('success', 'Invitation envoyée.');
     }
+
+    return back()->with('success', 'Invitation envoyée.');
+}
 
     public function accept(string $token)
 {

@@ -19,12 +19,13 @@ class AddedToProject extends Notification
         return ['database'];
     }
 
-    public function toDatabase($notifiable): array
+        public function toDatabase($notifiable): array
     {
         return [
             'project_id'   => $this->project->id,
             'project_name' => $this->project->name,
             'role'         => $this->role,
+            'action_url'   => route('projects.show', $this->project),
             'message'      => "Vous avez été ajouté(e) au projet « {$this->project->name} » en tant que {$this->role}",
         ];
     }

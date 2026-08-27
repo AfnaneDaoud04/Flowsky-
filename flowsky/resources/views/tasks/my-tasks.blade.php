@@ -1,8 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-white leading-tight">
-            Mes tâches
-        </h2>
+        <div class="flex items-center justify-between">
+            <h2 class="font-semibold text-xl text-gray-800 dark:text-white leading-tight">
+                Mes tâches
+            </h2>
+            <a href="{{ route('my-tasks.kanban') }}" class="text-sm text-brand hover:text-brand-dark font-medium">
+                Vue Kanban
+            </a>
+        </div>
     </x-slot>
 
     <div class="py-6 max-w-4xl mx-auto px-4">

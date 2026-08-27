@@ -3,8 +3,6 @@
 use App\Models\Project;
 use App\Models\User;
 
-// ⚠️ Adapte les noms de route (route('projects.show', $project) etc.)
-// s'ils diffèrent de tes vrais noms — vérifie avec `php artisan route:list`.
 
 it('permet à un utilisateur connecté de créer un projet et devient manager', function () {
     $user = User::factory()->create();

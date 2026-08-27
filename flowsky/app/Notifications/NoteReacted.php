@@ -23,12 +23,13 @@ class NoteReacted extends Notification
         return ['database'];
     }
 
-    public function toArray(object $notifiable): array
+        public function toArray(object $notifiable): array
     {
         return [
             'message' => "{$this->reactorName} a réagi {$this->emoji} à votre note.",
             'note_id' => $this->note->id,
             'task_id' => $this->note->task_id,
+            'action_url' => route('tasks.show', $this->note->task),
         ];
     }
 }

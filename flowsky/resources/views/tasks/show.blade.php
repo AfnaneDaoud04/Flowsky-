@@ -28,6 +28,26 @@
                     Échéance : {{ $task->due_date->format('d/m/Y') }}
                 </div>
             @endif
+
+            @if($task->assignees->isNotEmpty())
+                <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700">
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Assigné(e) à</p>
+                    <div class="flex flex-wrap gap-3">
+                        @foreach($task->assignees as $assignee)
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-brand flex items-center justify-center text-white text-xs font-semibold">
+                                    {{ strtoupper(substr($assignee->name, 0, 2)) }}
+                                </div>
+                                <span class="text-sm text-slate-700 dark:text-slate-200">{{ $assignee->name }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @else
+                <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700 text-sm text-slate-400">
+                    Aucun assigné pour le moment.
+                </div>
+            @endif
         </div>
 
         @include('tasks.partials.notes', ['task' => $task])

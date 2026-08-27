@@ -36,7 +36,7 @@
                           {{ request()->routeIs('projects.*')
                               ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400'
                               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
-                    <i class="ti ti-clipboard-list"></i> Projects
+                    <i class="ti ti-clipboard-list"></i> Projets
                 </a>
 
                 @if (auth()->user()->hasAssignableRole())
@@ -45,7 +45,7 @@
               {{ request()->routeIs('my-tasks.*')
                   ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400'
                   : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
-        <i class="ti ti-checkbox"></i> My Tasks
+        <i class="ti ti-checkbox"></i> Mes tâches
     </a>
 @endif
 
@@ -54,12 +54,12 @@
                           {{ request()->routeIs('activity.*')
                               ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/30 dark:text-teal-400'
                               : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800' }}">
-                    <i class="ti ti-activity"></i> Activity
+                    <i class="ti ti-activity"></i> Activité
                 </a>
             </nav>
 
             <div class="mt-8 px-6">
-                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Your Projects</p>
+                <p class="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">Vos projets</p>
                 <ul class="space-y-1">
                     @foreach (auth()->user()->projects as $project)
                         <li>
@@ -97,14 +97,14 @@
                         <div x-show="open" @click.outside="open = false" x-cloak
                              class="absolute right-0 mt-2 w-40 bg-white dark:bg-slate-800 rounded-lg shadow-lg py-1 z-50">
                             <a href="{{ route('profile.edit') }}"
-                               class="block px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700">
-                                Profile
-                            </a>
+   class="block px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700">
+    Profil
+    </a>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button type="submit" class="w-full text-left px-4 py-2 text-sm text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700">
-                                    Log out
-                                </button>
+    Déconnexion
+</button>
                             </form>
                         </div>
                     </div>
