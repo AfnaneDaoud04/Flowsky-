@@ -1,6 +1,6 @@
 <x-app-layout>
     <div class="max-w-3xl mx-auto py-8 px-4 space-y-6">
-
+        <x-back-link :fallback="route('projects.show', $task->project)" />
         <div class="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-6">
             <div class="flex items-center justify-between mb-3">
                 <x-priority-badge :priority="$task->priority" />

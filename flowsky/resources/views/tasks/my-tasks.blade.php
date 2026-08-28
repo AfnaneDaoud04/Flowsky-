@@ -1,12 +1,19 @@
 <x-app-layout>
-    <x-slot name="header">
+        <x-slot name="header">
         <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl text-gray-800 dark:text-white leading-tight">
                 Mes tâches
             </h2>
-            <a href="{{ route('my-tasks.kanban') }}" class="text-sm text-brand hover:text-brand-dark font-medium">
-                Vue Kanban
-            </a>
+            <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 rounded-lg p-1">
+                <a href="{{ route('my-tasks.index') }}"
+                   class="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+                    <i class="ti ti-list"></i> Liste
+                </a>
+                <a href="{{ route('my-tasks.kanban') }}"
+                   class="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700/50">
+                    <i class="ti ti-layout-kanban"></i> Kanban
+                </a>
+            </div>
         </div>
     </x-slot>
 

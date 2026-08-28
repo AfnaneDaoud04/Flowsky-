@@ -1,5 +1,6 @@
 <x-app-layout>
     <div class="py-6 max-w-xl mx-auto px-4">
+        <x-back-link :fallback="route('projects.show', $project)" />
         <h1 class="text-xl font-bold text-slate-900 dark:text-white mb-6">Modifier le projet</h1>
 
         <form method="POST" action="{{ route('projects.update', $project) }}"

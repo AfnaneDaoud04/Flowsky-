@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+         <x-back-link :fallback="route('tasks.show', $task)" />
         <h2 class="font-semibold text-xl text-gray-800 dark:text-white leading-tight">
             Modifier la tâche — {{ $project->name }}
         </h2>

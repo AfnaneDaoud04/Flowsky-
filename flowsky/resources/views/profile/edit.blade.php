@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-back-link :fallback="route('projects.index')" />
         <h2 class="font-semibold text-xl text-gray-800 leading-tight">
             {{ __('Profile') }}
         </h2>

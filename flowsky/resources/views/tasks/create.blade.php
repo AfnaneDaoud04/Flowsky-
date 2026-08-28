@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-back-link :fallback="route('projects.tasks.index', $project)" />
         <h2 class="font-semibold text-xl text-gray-800 dark:text-white leading-tight">
             Nouvelle tâche — {{ $project->name }}
         </h2>

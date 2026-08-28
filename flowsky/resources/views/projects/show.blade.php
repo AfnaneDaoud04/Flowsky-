@@ -1,5 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
+        <x-back-link :fallback="route('projects.index')" />
         <div class="flex items-center justify-between">
             <div>
                 <h1 class="text-xl font-bold text-slate-900 dark:text-white">{{ $project->name }}</h1>
@@ -24,12 +25,29 @@
            class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-white rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700">
             Vue Kanban
         </a>
-        @if ($project->roleFor(auth()->user()) === 'manager')
-            <a href="{{ route('projects.edit', $project) }}"
-               class="ml-auto px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-brand text-sm font-medium">
-                Modifier le projet
-            </a>
-        @endif
+
+        <div class="ml-auto flex items-center gap-3">
+            @if ($project->roleFor(auth()->user()) === 'manager')
+                <a href="{{ route('projects.edit', $project) }}"
+                   class="text-slate-500 dark:text-slate-400 hover:text-brand text-sm font-medium">
+                    Modifier le projet
+                </a>
+            @endif
+
+            @can('leave', $project)
+                <form method="POST" action="{{ route('projects.leave', $project) }}"
+                      onsubmit="return confirm('Voulez-vous vraiment quitter ce projet ?');">
+                    @csrf
+                    <button type="submit" class="text-red-500 hover:text-red-600 text-sm font-medium">
+                        Quitter le projet
+                    </button>
+                </form>
+            @elseif ($project->roleFor(auth()->user()) === 'manager' && $project->managerCount() === 1)
+                <span class="text-xs text-slate-400" title="Nommez un autre manager ou supprimez le projet pour pouvoir le quitter.">
+                    Unique manager 
+                </span>
+            @endif
+        </div>
     </div>
 
     <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-5">
@@ -107,7 +125,20 @@
                         </div>
                     </div>
 
-                    <x-role-badge :role="$member->pivot->role" />
+                    <div class="flex items-center gap-3">
+                        <x-role-badge :role="$member->pivot->role" />
+
+                        @can('removeMember', [$project, $member])
+                            <form method="POST" action="{{ route('projects.members.destroy', [$project, $member]) }}"
+                                  onsubmit="return confirm('Retirer {{ $member->name }} du projet ?');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-400 hover:text-red-600 text-xs font-medium">
+                                    Retirer
+                                </button>
+                            </form>
+                        @endcan
+                    </div>
                 </div>
             @endforeach
         </div>

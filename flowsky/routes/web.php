@@ -10,6 +10,7 @@ use App\Http\Controllers\NoteController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\NoteReactionController;
 use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\ProjectMemberController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -53,6 +54,11 @@ Route::middleware('auth')->group(function () {
         ->name('notifications.open');
     
         Route::get('/my-tasks/kanban', [MyTasksController::class, 'kanban'])->name('my-tasks.kanban');
+            Route::delete('/projects/{project}/members/{user}', [ProjectMemberController::class, 'destroy'])
+        ->name('projects.members.destroy');
+
+    Route::post('/projects/{project}/leave', [ProjectMemberController::class, 'leave'])
+        ->name('projects.leave');
     });
 
 Route::get('/invitations/{token}', [InvitationController::class, 'accept'])

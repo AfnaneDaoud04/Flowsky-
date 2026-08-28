@@ -32,4 +32,8 @@ class Project extends Model
 {
     return $this->hasMany(Activity::class)->latest();
 }
+public function managerCount(): int
+{
+    return $this->users->where('pivot.role', 'manager')->count();
+}
 }

@@ -38,6 +38,8 @@
                         @elseif(str_contains($notification->type, 'AddedToProject')) <i class="ti ti-clipboard-list"></i>
                         @elseif(str_contains($notification->type, 'ProjectInvitation')) <i class="ti ti-mail"></i>
                         @elseif(str_contains($notification->type, 'NoteReacted')) <i class="ti ti-mood-smile"></i>
+                        @elseif(str_contains($notification->type, 'RemovedFromProject')) <i class="ti ti-door-exit"></i>
+                        @elseif(str_contains($notification->type, 'MemberLeftProject')) <i class="ti ti-user-minus"></i>
                         @endif
                     </span>
 

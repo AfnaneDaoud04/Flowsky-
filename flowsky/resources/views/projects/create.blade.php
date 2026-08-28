@@ -1,5 +1,6 @@
 <x-app-layout>
     <div class="max-w-xl mx-auto py-8 px-4">
+        <x-back-link :fallback="route('projects.index')" />
         <h1 class="text-xl font-bold text-slate-900 dark:text-white mb-6">Créer un projet</h1>
 
         <form method="POST" action="{{ route('projects.store') }}"
