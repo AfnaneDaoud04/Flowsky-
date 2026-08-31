@@ -34,7 +34,6 @@ class NoteReactionController extends Controller
             ]);
             $reacted = true;
 
-            // Notifier l'auteur de la note (sauf s'il réagit à sa propre note)
             if ($note->user_id !== auth()->id()) {
                 $author = User::find($note->user_id);
 
@@ -48,7 +47,6 @@ class NoteReactionController extends Controller
             }
         }
 
-        // Regroupe les réactions par emoji avec leur compteur, pour rafraîchir l'affichage côté client
         $counts = $note->reactions()
             ->selectRaw('emoji, count(*) as count')
             ->groupBy('emoji')

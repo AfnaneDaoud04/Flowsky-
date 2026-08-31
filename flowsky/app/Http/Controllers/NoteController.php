@@ -11,7 +11,7 @@ class NoteController extends Controller
 {
     public function store(Request $request, Task $task)
 {
-    $this->authorize('create', [Note::class, $task]); // si tu as une policy Note
+    $this->authorize('create', [Note::class, $task]);
 
     $validated = $request->validate([
         'content' => 'required|string',
@@ -21,7 +21,7 @@ class NoteController extends Controller
         'user_id' => auth()->id(),
         'content' => $validated['content'],
     ]);
-    
+
     $involvedUsers = $task->assignees
         ->push($task->creator)
         ->unique('id')
@@ -30,7 +30,7 @@ class NoteController extends Controller
     foreach ($involvedUsers as $user) {
         $user->notify(new \App\Notifications\NewNoteAdded($note));
     }
-    
+
     event(new NoteAdded($note));
 
     return back()->with('success', 'Note ajoutée.');

@@ -25,13 +25,11 @@ it('retire la réaction si l\'utilisateur reclique sur le même emoji (toggle)',
     $note = Note::factory()->create();
     $note->task->project->users()->attach($user, ['role' => 'contributor']);
 
-    // premier clic : ajoute
     $this->actingAs($user)->post(route('notes.reactions.toggle', $note), ['emoji' => '🔥']);
     $this->assertDatabaseHas('note_reactions', [
         'note_id' => $note->id, 'user_id' => $user->id, 'emoji' => '🔥',
     ]);
 
-    // deuxième clic : retire
     $this->actingAs($user)->post(route('notes.reactions.toggle', $note), ['emoji' => '🔥']);
     $this->assertDatabaseMissing('note_reactions', [
         'note_id' => $note->id, 'user_id' => $user->id, 'emoji' => '🔥',

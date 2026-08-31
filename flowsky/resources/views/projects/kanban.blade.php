@@ -21,7 +21,6 @@
                 @foreach ($statusConfig as $status => $config)
                     <div class="bg-slate-50 dark:bg-slate-900 rounded-xl p-3">
 
-                        {{-- Header colonne --}}
                         <div class="flex items-center justify-between mb-3 px-1">
                             <div class="flex items-center gap-2">
                                 <span class="font-semibold text-slate-900 dark:text-white">
@@ -40,7 +39,6 @@
                             @endcan
                         </div>
 
-                        {{-- Cartes --}}
                         <div class="space-y-3">
                             @forelse ($columns[$status] as $task)
                                 @include('projects.partials.kanban-card', ['task' => $task])
@@ -74,7 +72,7 @@ function moveTask(taskId, newStatus, buttonEl) {
         return response.json();
     })
     .then(data => {
-        window.location.reload(); // version simple : on recharge pour repositionner la carte
+        window.location.reload();
     })
     .catch(error => {
         alert('Impossible de déplacer la tâche.');

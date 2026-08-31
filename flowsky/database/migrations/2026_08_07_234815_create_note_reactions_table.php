@@ -15,7 +15,6 @@ return new class extends Migration
             $table->string('emoji', 10);
             $table->timestamps();
 
-            // Un utilisateur ne peut réagir qu'une seule fois avec le même emoji sur la même note
             $table->unique(['note_id', 'user_id', 'emoji']);
         });
     }

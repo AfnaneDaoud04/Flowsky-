@@ -44,7 +44,7 @@
                 </form>
             @elseif ($project->roleFor(auth()->user()) === 'manager' && $project->managerCount() === 1)
                 <span class="text-xs text-slate-400" title="Nommez un autre manager ou supprimez le projet pour pouvoir le quitter.">
-                    Unique manager 
+                    Unique manager
                 </span>
             @endif
         </div>
@@ -100,7 +100,6 @@
         </div>
     @endif
 
-    {{-- Membres du projet --}}
     <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-5 mt-6">
         <h2 class="font-semibold text-slate-900 dark:text-white mb-4">
             Membres du projet
@@ -144,7 +143,6 @@
         </div>
     </div>
 
-    {{-- Fil d'activité --}}
     <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm p-5 mt-6">
         <h2 class="font-semibold text-slate-900 dark:text-white mb-4">
             Fil d'activité

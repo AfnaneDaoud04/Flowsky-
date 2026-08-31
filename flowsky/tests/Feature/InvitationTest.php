@@ -64,7 +64,7 @@ it('refuse une invitation expirée', function () {
     $response = $this->actingAs($invited)
         ->get(route('invitations.accept', $invitation->token));
 
-    $response->assertForbidden(); // ou assertStatus(410) selon ton implémentation
+    $response->assertForbidden();
 
     $this->assertDatabaseMissing('project_user', [
         'project_id' => $invitation->project_id,

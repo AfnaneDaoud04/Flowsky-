@@ -21,7 +21,6 @@ class TaskFactory extends Factory
         ];
     }
 
-    // Utile pour tester l'indicateur "en retard"
     public function overdue(): static
     {
         return $this->state(fn () => [

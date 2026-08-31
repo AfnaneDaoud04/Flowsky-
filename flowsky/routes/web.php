@@ -16,9 +16,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-// Requis par les contrôleurs Auth (Breeze) qui redirigent vers route('dashboard')
-// après connexion / vérification d'email / confirmation de mot de passe.
-// On redirige simplement vers la page d'accueil connectée (liste des projets).
 Route::redirect('/dashboard', '/projects')->middleware('auth')->name('dashboard');
 
 Route::middleware('auth')->group(function () {
@@ -49,10 +46,10 @@ Route::middleware('auth')->group(function () {
         ->name('notifications.markAllRead');
 
     Route::get('/activity', [ActivityController::class, 'index'])->name('activity.index');
-     
+
     Route::get('/notifications/{id}/open', [NotificationController::class, 'open'])
         ->name('notifications.open');
-    
+
         Route::get('/my-tasks/kanban', [MyTasksController::class, 'kanban'])->name('my-tasks.kanban');
             Route::delete('/projects/{project}/members/{user}', [ProjectMemberController::class, 'destroy'])
         ->name('projects.members.destroy');

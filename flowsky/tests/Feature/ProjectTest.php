@@ -3,7 +3,6 @@
 use App\Models\Project;
 use App\Models\User;
 
-
 it('permet à un utilisateur connecté de créer un projet et devient manager', function () {
     $user = User::factory()->create();
 
@@ -48,7 +47,7 @@ it('refuse à un contributeur de modifier le projet', function () {
         'name' => 'Hack',
     ]);
 
-    $response->assertForbidden(); // 403
+    $response->assertForbidden();
 });
 
 it('refuse à un client de modifier ou supprimer le projet', function () {
@@ -70,7 +69,6 @@ it('refuse à un client de modifier ou supprimer le projet', function () {
 it('refuse à un utilisateur totalement étranger au projet de le consulter', function () {
     $outsider = User::factory()->create();
     $project = Project::factory()->create();
-    // aucun attach() — l'utilisateur n'est pas membre du tout
 
     $this->actingAs($outsider)
         ->get(route('projects.show', $project))

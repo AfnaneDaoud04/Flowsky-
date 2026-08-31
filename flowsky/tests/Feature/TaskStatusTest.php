@@ -9,12 +9,12 @@ it('permet à un contributeur de changer le statut d\'une tâche (déplacement K
     $project = Project::factory()->create();
     $project->users()->attach($contributor, ['role' => 'contributor']);
     $task = Task::factory()->create(['project_id' => $project->id, 'status' => 'todo']);
-    $task->assignees()->attach($contributor); // requis par TaskPolicy@update pour un contributeur
+    $task->assignees()->attach($contributor);
 
     $response = $this->actingAs($contributor)
         ->patch(route('tasks.updateStatus', $task), ['status' => 'in_progress']);
 
-    $response->assertOk(); // si la route répond en JSON pour le fetch() Alpine
+    $response->assertOk();
     $this->assertDatabaseHas('tasks', ['id' => $task->id, 'status' => 'in_progress']);
 });
 
@@ -36,7 +36,7 @@ it('rejette une valeur de statut invalide', function () {
     $project = Project::factory()->create();
     $project->users()->attach($contributor, ['role' => 'contributor']);
     $task = Task::factory()->create(['project_id' => $project->id, 'status' => 'todo']);
-    $task->assignees()->attach($contributor); // requis par TaskPolicy@update pour un contributeur
+    $task->assignees()->attach($contributor);
 
     $this->actingAs($contributor)
         ->patchJson(route('tasks.updateStatus', $task), ['status' => 'not_a_real_status'])

@@ -3,7 +3,7 @@
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
-use App\Notifications\TaskAssigned; // adapte le nom si différent
+use App\Notifications\TaskAssigned;
 use Illuminate\Support\Facades\Notification;
 
 it('notifie un utilisateur quand il est assigné à une tâche', function () {
@@ -41,7 +41,7 @@ it('notifie les personnes impliquées quand un nouveau commentaire est ajouté',
         'content' => 'Nouveau commentaire',
     ]);
 
-    Notification::assertSentTo($assignee, \App\Notifications\NewNoteAdded::class); // adapte le nom
+    Notification::assertSentTo($assignee, \App\Notifications\NewNoteAdded::class);
 });
 
 it('notifie un utilisateur quand il est ajouté à un nouveau projet', function () {
@@ -51,7 +51,7 @@ it('notifie un utilisateur quand il est ajouté à un nouveau projet', function 
     $project = Project::factory()->create();
 
     $project->users()->attach($newMember, ['role' => 'contributor']);
-    $newMember->notify(new \App\Notifications\AddedToProject($project, 'contributor')); // à déclencher réellement dans ton flux d'invitation
+    $newMember->notify(new \App\Notifications\AddedToProject($project, 'contributor'));
 
     Notification::assertSentTo($newMember, \App\Notifications\AddedToProject::class);
 });

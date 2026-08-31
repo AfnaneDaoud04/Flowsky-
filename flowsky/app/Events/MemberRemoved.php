@@ -13,8 +13,8 @@ class MemberRemoved
 
     public function __construct(
         public Project $project,
-        public User $member,       // la personne qui quitte / est retirée
-        public ?User $removedBy = null, // null si départ volontaire
+        public User $member,
+        public ?User $removedBy = null,
     ) {
     }
 }

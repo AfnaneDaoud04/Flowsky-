@@ -4,9 +4,6 @@ use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
 
-// ⚠️ Adapte le nom du modèle Activity et la colonne `description`
-// si tes vrais noms diffèrent.
-
 it('enregistre une activité quand une tâche est créée', function () {
     $user = User::factory()->create();
     $project = Project::factory()->create();
@@ -29,7 +26,7 @@ it('enregistre une activité quand le statut d\'une tâche change', function () 
     $project = Project::factory()->create();
     $project->users()->attach($user, ['role' => 'contributor']);
     $task = Task::factory()->create(['project_id' => $project->id, 'status' => 'todo']);
-    $task->assignees()->attach($user); // requis par TaskPolicy@update pour un contributeur
+    $task->assignees()->attach($user);
 
     $this->actingAs($user)->patch(route('tasks.updateStatus', $task), ['status' => 'done']);
 
@@ -46,8 +43,6 @@ it('enregistre une activité quand un membre est ajouté au projet', function ()
     $project->users()->attach($manager, ['role' => 'manager']);
     $project->users()->attach($newMember, ['role' => 'contributor']);
 
-    // Le listener LogMemberAdded utilise auth()->id() pour user_id (non nullable en base),
-    // donc il faut un utilisateur connecté au moment où l'event est déclenché.
     $this->actingAs($manager);
     event(new \App\Events\MemberAdded($project, $newMember, 'contributor'));
 

@@ -20,7 +20,6 @@
 <body class="bg-slate-50 dark:bg-gray-950 antialiased font-sans">
     <div class="flex h-screen overflow-hidden">
 
-        {{-- SIDEBAR --}}
         <aside x-show="sidebarOpen"
                x-transition
                class="w-64 flex-shrink-0 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col">
@@ -74,7 +73,6 @@
             </div>
         </aside>
 
-        {{-- ZONE PRINCIPALE --}}
         <div class="flex-1 flex flex-col overflow-hidden">
 
             <header class="h-16 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-6">

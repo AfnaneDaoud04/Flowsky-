@@ -11,9 +11,7 @@ use Illuminate\Support\Facades\Auth;
 
 class ProjectMemberController extends Controller
 {
-    /**
-     * Un manager retire un autre membre du projet.
-     */
+
     public function destroy(Project $project, User $user)
     {
         $this->authorize('removeMember', [$project, $user]);
@@ -22,15 +20,11 @@ class ProjectMemberController extends Controller
 
         event(new MemberRemoved($project, $user, Auth::user()));
 
-        // On informe la personne retirée qu'elle a perdu l'accès au projet
         $user->notify(new RemovedFromProject($project));
 
         return back()->with('success', "{$user->name} a été retiré(e) du projet.");
     }
 
-    /**
-     * L'utilisateur connecté quitte volontairement le projet.
-     */
     public function leave(Project $project)
     {
         $this->authorize('leave', $project);
@@ -41,7 +35,6 @@ class ProjectMemberController extends Controller
 
         event(new MemberRemoved($project, $user, null));
 
-        // On informe le(s) manager(s) restant(s) du départ
         $project->users()
             ->wherePivot('role', 'manager')
             ->get()
@@ -53,10 +46,9 @@ class ProjectMemberController extends Controller
 
     private function detach(Project $project, User $user): void
     {
-        // Retire le membre du projet
+
         $project->users()->detach($user->id);
 
-        // Le désassigne de toutes les tâches de ce projet (évite les orphelins)
         $taskIds = $project->tasks()->pluck('id');
         $user->assignedTasks()->detach($taskIds);
     }

@@ -11,7 +11,6 @@
 
         <div class="space-y-8">
 
-            {{-- Section : projets dont je suis manager --}}
             <div>
                 <h2 class="text-lg font-semibold text-slate-900 dark:text-white mb-3">
                     Mes projets (manager)

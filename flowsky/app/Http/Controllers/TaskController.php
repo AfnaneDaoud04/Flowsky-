@@ -12,9 +12,7 @@ use App\Events\TaskStatusChanged;
 
 class TaskController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
    public function index(Project $project, Request $request)
 {
     $this->authorize('view', $project);
@@ -46,7 +44,6 @@ public function create(Project $project)
 {
     $this->authorize('create', [Task::class, $project]);
 
-    // Seuls les contributeurs (et managers) du projet peuvent être assignés
     $contributors = $project->users()
         ->wherePivotIn('role', ['manager', 'contributor'])
         ->get();
@@ -54,9 +51,6 @@ public function create(Project $project)
     return view('tasks.create', compact('project', 'contributors'));
 }
 
-    /**
-     * Store a newly created resource in storage.
-     */
 public function store(Request $request, Project $project)
 {
     $this->authorize('create', [Task::class, $project]);
@@ -82,7 +76,7 @@ public function store(Request $request, Project $project)
     $task->assignees()->sync($assigneeIds);
 
     foreach ($task->assignees as $assignee) {
-        // On ne notifie pas l'utilisateur s'il s'est assigné la tâche à lui-même
+
         if ($assignee->id !== auth()->id()) {
             $assignee->notify(new \App\Notifications\TaskAssigned($task));
         }
@@ -94,9 +88,6 @@ public function store(Request $request, Project $project)
         ->with('success', 'Tâche créée avec succès.');
 }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Task $task)
 {
     $this->authorize('view', $task);
@@ -106,9 +97,6 @@ public function store(Request $request, Project $project)
     return view('tasks.show', compact('task'));
 }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Task $task)
     {
         $this->authorize('update', $task);
@@ -122,9 +110,6 @@ public function store(Request $request, Project $project)
         return view('tasks.edit', compact('task', 'project', 'contributors'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Task $task)
 {
     $this->authorize('update', $task);
@@ -141,14 +126,12 @@ public function store(Request $request, Project $project)
     $newAssigneeIds = $validated['assignees'] ?? [];
     unset($validated['assignees']);
 
-    // On garde la liste des anciens assignés AVANT la mise à jour
     $oldAssigneeIds = $task->assignees()->pluck('users.id')->toArray();
 
     $task->update($validated);
 
     $task->assignees()->sync($newAssigneeIds);
 
-    // On ne notifie que les nouveaux assignés (évite les doublons)
     $addedIds = array_diff($newAssigneeIds, $oldAssigneeIds);
 
     if (!empty($addedIds)) {
@@ -164,7 +147,7 @@ public function store(Request $request, Project $project)
     return redirect()->route('projects.show', $task->project)
         ->with('success', 'Tâche mise à jour avec succès.');
 }
-    
+
     public function updateStatus(Request $request, Task $task)
 {
     $this->authorize('update', $task);
@@ -187,9 +170,6 @@ public function store(Request $request, Project $project)
     ]);
 }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Task $task)
     {
         $this->authorize('delete', $task);

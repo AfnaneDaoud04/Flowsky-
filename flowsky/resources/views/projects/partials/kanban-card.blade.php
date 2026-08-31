@@ -16,19 +16,16 @@
 <div class="bg-white dark:bg-slate-800 rounded-lg shadow-sm p-4 hover:shadow-md transition-shadow"
      x-data="{ loading: false }">
 
-    {{-- Badge priorité --}}
     <x-priority-badge :priority="$task->priority" class="mb-2" />
 
-        {{-- Nom du projet (uniquement dans la vue "Mes tâches", cross-projets) --}}
     @if(!empty($showProject))
         <p class="text-xs text-slate-400 mb-1">{{ $task->project->name }}</p>
     @endif
-    {{-- Titre --}}
+
     <p class="font-semibold text-slate-900 dark:text-white text-sm mb-3">
         {{ $task->title }}
     </p>
 
-    {{-- Footer : avatars + date --}}
     <div class="flex items-center justify-between">
         <div class="flex -space-x-2">
             @foreach ($task->assignees as $assignee)
@@ -47,7 +44,6 @@
         @endif
     </div>
 
-    {{-- Boutons de déplacement --}}
     @can('update', $task)
         <div class="flex items-center justify-between mt-3 pt-3 border-t border-slate-100 dark:border-slate-700">
             @if ($prevStatus[$task->status])
